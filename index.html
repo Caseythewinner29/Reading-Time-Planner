@@ -7,8 +7,8 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📖</text></svg>">
 <style>
   :root {
-    --paper: #f5efe2; --panel: #fbf8f0; --ink: #1b1a17; --ink-soft: #55514a;
-    --rule: #d8cfbd; --accent: #c0392b; --accent-soft: #e8d9d4; --good: #2e7d5b;
+    --paper: #f6f8fc; --panel: #edf2f9; --ink: #1a2230; --ink-soft: #52607a;
+    --rule: #d7e2f0; --accent: #c0392b; --accent-soft: #e8d9d4; --good: #2e7d5b;
     --font-body: Georgia, 'Times New Roman', serif;
     --font-display: Georgia, 'Times New Roman', serif;
     --font-ui: 'Helvetica Neue', Arial, sans-serif;
@@ -698,9 +698,9 @@ When you finish, you will have a number you can actually trust. Use it to break 
   });
 
   // ============ SETTINGS ============
-  const THEMES={ Newsprint:{paper:'#f5efe2',panel:'#fbf8f0',ink:'#1b1a17',accent:'#c0392b'}, Sepia:{paper:'#f1e4cf',panel:'#f8eede',ink:'#3d2f1f',accent:'#a0522d'}, Mint:{paper:'#eef4ee',panel:'#f8fbf8',ink:'#1c2b24',accent:'#2e7d5b'}, Ocean:{paper:'#eaf1f6',panel:'#f7fafc',ink:'#152736',accent:'#1f6f9c'}, Rose:{paper:'#f8edf0',panel:'#fdf6f8',ink:'#2e1c25',accent:'#b23a6b'}, Slate:{paper:'#eceef1',panel:'#f8f9fb',ink:'#1c2230',accent:'#4a5ea8'}, Contrast:{paper:'#ffffff',panel:'#f4f4f4',ink:'#000000',accent:'#0047ab'}, Night:{paper:'#1e1f24',panel:'#282a31',ink:'#e9e6df',accent:'#e0865b'} };
+  const THEMES={ Newsprint:{paper:'#f6f8fc',panel:'#edf2f9',ink:'#1a2230',accent:'#c0392b'}, Sepia:{paper:'#f1e4cf',panel:'#f8eede',ink:'#3d2f1f',accent:'#a0522d'}, Mint:{paper:'#eef4ee',panel:'#f8fbf8',ink:'#1c2b24',accent:'#2e7d5b'}, Ocean:{paper:'#eaf1f6',panel:'#f7fafc',ink:'#152736',accent:'#1f6f9c'}, Rose:{paper:'#f8edf0',panel:'#fdf6f8',ink:'#2e1c25',accent:'#b23a6b'}, Slate:{paper:'#eceef1',panel:'#f8f9fb',ink:'#1c2230',accent:'#4a5ea8'}, Contrast:{paper:'#ffffff',panel:'#f4f4f4',ink:'#000000',accent:'#0047ab'}, Night:{paper:'#1e1f24',panel:'#282a31',ink:'#e9e6df',accent:'#e0865b'} };
   const FONTS={ 'Georgia (serif)':"Georgia, 'Times New Roman', serif", 'Palatino (serif)':"'Palatino Linotype', Palatino, 'Book Antiqua', serif", 'Baskerville (serif)':"Baskerville, 'Baskerville Old Face', Georgia, serif", 'Iowan (serif)':"'Iowan Old Style', 'Palatino Linotype', Georgia, serif", 'Times (serif)':"'Times New Roman', Times, serif", 'Helvetica (sans)':"'Helvetica Neue', Arial, sans-serif", 'System (sans)':"-apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif", 'Verdana (sans)':"Verdana, Geneva, sans-serif", 'Trebuchet (sans)':"'Trebuchet MS', Tahoma, sans-serif", 'Avenir (sans)':"'Avenir Next', Avenir, 'Segoe UI', sans-serif", 'Menlo (mono)':"Menlo, Monaco, 'SF Mono', monospace" };
-  const DEFAULTS={ theme:'Newsprint', colors:{paper:'#f5efe2',panel:'#fbf8f0',ink:'#1b1a17',accent:'#c0392b'}, fonts:{body:'Georgia (serif)',display:'Georgia (serif)',ui:'Helvetica (sans)'} };
+  const DEFAULTS={ theme:'Newsprint', colors:{paper:'#f6f8fc',panel:'#edf2f9',ink:'#1a2230',accent:'#c0392b'}, fonts:{body:'Georgia (serif)',display:'Georgia (serif)',ui:'Helvetica (sans)'} };
   let settings=JSON.parse(JSON.stringify(DEFAULTS));
   function hexToRgb(h){ h=h.replace('#',''); if(h.length===3)h=h.split('').map(c=>c+c).join(''); return[parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)]; }
   function rgbToHex(r,g,b){ return'#'+[r,g,b].map(x=>Math.max(0,Math.min(255,Math.round(x))).toString(16).padStart(2,'0')).join(''); }
@@ -728,7 +728,7 @@ When you finish, you will have a number you can actually trust. Use it to break 
   // ============ INIT ============
   (function init(){
     populateDifficulty(); validateStep2();
-    try{ const saved=localStorage.getItem('rp_settings_v1'); if(saved){ const s=JSON.parse(saved); settings=Object.assign(JSON.parse(JSON.stringify(DEFAULTS)),s); settings.colors=Object.assign({},DEFAULTS.colors,s.colors); settings.fonts=Object.assign({},DEFAULTS.fonts,s.fonts); } }catch(e){}
+    try{ const saved=localStorage.getItem('rp_settings_v1'); if(saved){ const s=JSON.parse(saved); settings=Object.assign(JSON.parse(JSON.stringify(DEFAULTS)),s); settings.colors=Object.assign({},DEFAULTS.colors,s.colors); if(settings.theme==='Newsprint'&&s.colors&&s.colors.paper==='#f5efe2'&&s.colors.panel==='#fbf8f0')settings.colors=Object.assign({},DEFAULTS.colors); settings.fonts=Object.assign({},DEFAULTS.fonts,s.fonts); } }catch(e){}
     applyAll();
     try{ const w=parseInt(localStorage.getItem('rp_wpm'),10); if(w>0){ state.wpm=w; const link=document.getElementById('useSaved'); link.style.display='inline'; link.textContent='Use my saved speed ('+w+' wpm) ›'; link.addEventListener('click',()=>finishToResult(w,null)); } }catch(e){}
     refreshDiffHint();
