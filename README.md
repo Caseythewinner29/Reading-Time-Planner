@@ -1,5 +1,7 @@
 # 📖 The Reading Planner
 
+**Live site:** [https://readingplannerbycasey.vercel.app](https://readingplannerbycasey.vercel.app)
+
 A single-page web app that helps students plan their reading around real deadlines. Measure your actual reading speed with a timed test, tell it what you have to read, and get a day-by-day schedule that fits your due date.
 
 **No install, no accounts, no build step** — it's one self-contained HTML file, and everything you enter stays on your own device.
